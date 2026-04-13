@@ -1,0 +1,27 @@
+---
+description: File-scoped guidance for timezone mapping, UTC conversion utilities, and tests that verify DST and invalid timezone handling.
+globs: "{src/**/*.ts,src/**/*.vue,tests/**/*.ts}"
+alwaysApply: false
+---
+
+# Timezone Conversion Quality
+
+## Conversion Logic
+
+- Store user-selected date/time internally as UTC before any conversion.
+- Use IANA timezone strings for all formatting and conversion operations.
+- Keep a single reusable conversion function with deterministic behavior.
+- Avoid hidden implicit local timezone behavior in business logic.
+
+## Timezone Mapping
+
+- Maintain a country-to-timezone map as typed config.
+- Ensure supported country keys are explicit and discoverable.
+- Reject unsupported timezones with meaningful errors.
+
+## Test Requirements
+
+- Add focused unit tests for the conversion utility.
+- Cover conversions across multiple regions.
+- Cover DST-sensitive cases.
+- Cover invalid timezone and invalid datetime inputs.

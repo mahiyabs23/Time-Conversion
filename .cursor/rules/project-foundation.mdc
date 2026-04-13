@@ -1,0 +1,25 @@
+---
+description: Core standards for building this Vue 3 timezone conversion project with TypeScript, Vite, and strict UTC-first data handling.
+alwaysApply: true
+---
+
+# Project Foundation Standards
+
+- Use TypeScript for all application and test code.
+- Keep Vue components in Composition API style with `script setup`.
+- Prefer small, composable modules over large files.
+- Use UTC as the internal canonical datetime representation.
+- Treat timezone conversion as pure domain logic in utility modules, not in UI templates.
+
+## Architecture Rules
+
+- Keep timezone mappings in a dedicated config module.
+- Keep conversion logic in a reusable function that accepts UTC input and target timezone.
+- Validate timezone inputs and fail with clear typed errors for unsupported values.
+- Keep UI components focused on user interaction and presentation.
+
+## Tooling Expectations
+
+- Maintain ESLint and Prettier compatibility in all edits.
+- Keep Playwright installed for future end-to-end coverage.
+- Ensure unit tests validate conversion correctness and edge cases (including DST transitions).
